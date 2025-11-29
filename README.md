@@ -93,27 +93,27 @@ La funzione deve avere i seguenti parametri:
   <summary>Solo dopo aver svolto l'esercizio, apri qui per vedere la soluzione</summary>
 
 ```Java
-    static boolean inserisciInGriglia( String[][] G, int i, int j, String s) {
-        boolean mossaCorretta = false;
-        //controllo se le coordinate possono essere accettate.
-        //Il giocatore usa le coordinate come [1..3]. Nella matrice usiamo [0..2]
-        // quindi sistemo le coordinate
-        i = i-1;
-        j = j-1;
-        boolean coordinateCorrette = ( 0<=i && i<=2 && 0<=j && j<=2 ) ;
-        //controllo se la casella è disponibile
-        if (coordinateCorrette ) {
-            if ( G[i][j] == "-" ) {
-                mossaCorretta = true;
-            }
-        }  
-        //Piazzo la pedina se la mossa è consentita
-        if (mossaCorretta) {
-            G[i][j] = s;
+static boolean inserisciInGriglia( String[][] G, int i, int j, String s) {
+    boolean mossaCorretta = false;
+    //controllo se le coordinate possono essere accettate.
+    //Il giocatore usa le coordinate come [1..3]. Nella matrice usiamo [0..2]
+    // quindi sistemo le coordinate
+    i = i-1;
+    j = j-1;
+    boolean coordinateCorrette = ( 0<=i && i<=2 && 0<=j && j<=2 ) ;
+    //controllo se la casella è disponibile
+    if (coordinateCorrette ) {
+        if ( G[i][j].equals("-") ) {
+            mossaCorretta = true;
         }
-        
-        return mossaCorretta;  
+    }  
+    //Piazzo la pedina se la mossa è consentita
+    if (mossaCorretta) {
+        G[i][j] = s;
     }
+    
+    return mossaCorretta;  
+}
 ```
 </details>
 <hr/>
@@ -130,45 +130,71 @@ La funzione deve avere i seguenti parametri:
   <summary>Solo dopo aver svolto l'esercizio, apri qui per vedere la soluzione</summary>
 
 ```Java
-    static boolean controllaVincita(String[][] G, String s) {
-        boolean vince = false;
-        //Controllo la prima riga
-        if ( G[0][0] == s && G[0][1] == s && G[0][2] == s ) {
-            vince = true;
-        }
-        //Controllo la seconda riga
-        if ( !(vince) && G[1][0] == s && G[1][1] == s && G[1][2] == s ) {
-            vince = true;
-        }
-        //Controllo la terza riga
-        if ( !(vince) && G[2][0] == s && G[2][1] == s && G[2][2] == s ) {
-            vince = true;
-        }
-        //Controllo la prima colonna
-        if ( !(vince) && G[0][0] == s && G[1][0] == s && G[2][0] == s ) {
-            vince = true;
-        }
-        //Controllo la seconda colonna
-        if ( !(vince) && G[0][1] == s && G[1][1] == s && G[2][1] == s ) {
-            vince = true;
-        }
-        //Controllo la terza colonna
-        if ( !(vince) && G[0][2] == s && G[1][2] == s && G[2][2] == s ) {
-            vince = true;
-        }
-        //Controllo la prima diagonale
-        if ( !(vince) && G[0][0] == s && G[1][1] == s && G[2][2] == s ) {
-            vince = true;
-        }
-        //Controllo la seconda diagonale
-        if ( !(vince) && G[0][2] == s && G[1][1] == s && G[2][0] == s ) {
-            vince = true;
-        }
-        return vince;
+static boolean controllaVincita(String[][] G, String s) {
+    boolean vince = false;
+    //Controllo la prima riga
+    if ( G[0][0].equals(s) && G[0][1].equals(s) && G[0][2].equals(s) ) {
+        vince = true;
     }
+    //Controllo la seconda riga
+    if ( !(vince) && G[1][0].equals(s) && G[1][1].equals(s) && G[1][2].equals(s) ) {
+        vince = true;
+    }
+    //Controllo la terza riga
+    if ( !(vince) && G[2][0].equals(s) && G[2][1].equals(s) && G[2][2].equals(s) ) {
+        vince = true;
+    }
+    //Controllo la prima colonna
+    if ( !(vince) && G[0][0].equals(s) && G[1][0].equals(s) && G[2][0].equals(s) ) {
+        vince = true;
+    }
+    //Controllo la seconda colonna
+    if ( !(vince) && G[0][1].equals(s) && G[1][1].equals(s) && G[2][1].equals(s) ) {
+        vince = true;
+    }
+    //Controllo la terza colonna
+    if ( !(vince) && G[0][2].equals(s) && G[1][2].equals(s) && G[2][2].equals(s) ) {
+        vince = true;
+    }
+    //Controllo la prima diagonale
+    if ( !(vince) && G[0][0].equals(s) && G[1][1].equals(s) && G[2][2].equals(s) ) {
+        vince = true;
+    }
+    //Controllo la seconda diagonale
+    if ( !(vince) && G[0][2].equals(s) && G[1][1].equals(s) && G[2][0].equals(s) ) {
+        vince = true;
+    }
+    return vince;
+}
 ```
 </details>
 <hr/>
+
+La soluzione mostrata per controllare la vincita è la più semplice, ma può essere scritta in modo compatto.
+Riscrivere la funzione in modo compatto.
+<hr/>
+<details>
+  <summary>Solo dopo aver svolto l'esercizio, apri qui per vedere la soluzione</summary>
+
+```Java
+static boolean controllaVincita(String[][] G, String s) {
+    //Controllo le righe e le colonne
+    for (int i = 0; i < 3; i++) {
+        if ((s.equals(G[i][0]) && s.equals(G[i][1]) && s.equals(G[i][2])) ||
+            (s.equals(G[0][i]) && s.equals(G[1][i]) && s.equals(G[2][i])))   {
+            return true;
+        }
+    }
+    //Controllo le diagonali
+    if ((s.equals(G[0][0]) && s.equals(G[1][1]) && s.equals(G[2][2])) ||
+        (s.equals(G[0][2]) && s.equals(G[1][1]) && s.equals(G[2][0])))    {
+        return true;
+    }
+}
+```
+</details>
+<hr/>
+
 
 Nel file *Esercizio.java*, completa il contenuto della funzione *contaCaselleLibere*, che conta quante caselle libere ci sono ancora. Se non ci sono caselle libere si avrà un pareggio.
 
@@ -181,17 +207,17 @@ La funzione deve avere i seguenti parametri:
   <summary>Solo dopo aver svolto l'esercizio, apri qui per vedere la soluzione</summary>
 
 ```Java
-    static int contaCaselleLibere(String[][] G) {
-        int count=0;
-        for (int i=0; i<=2; i=i+1) {
-            for (int j=0; j<=2; j=j+1) {
-                if ( G[i][j] == "-" ) {
-                    count = count + 1;
-                }
+static int contaCaselleLibere(String[][] G) {
+    int count=0;
+    for (int i=0; i<=2; i=i+1) {
+        for (int j=0; j<=2; j=j+1) {
+            if ( G[i][j].equals("-") ) {
+                count = count + 1;
             }
-        } 
-        return count;
-    }
+        }
+    } 
+    return count;
+}
 ```
 </details>
 <hr/>
@@ -205,15 +231,15 @@ In *main()*, dichiarare la griglia di gioco 3x3, azzerare la matrice usando la f
   <summary>Solo dopo aver svolto l'esercizio, apri qui per vedere la soluzione</summary>
 
 ```Java
-    public static void main(String args[]) {
-        //Creare una matrice 3x3 che rappresenti la griglia di gioco del Tris.
-        String[][] griglia = new String[3][3];
-        azzeraGriglia(griglia,3,3);
-        //Mostro la griglia vuota
-        
-        System.out.println("Griglia di gioco:");
-        UtilsMatrice.visualizza(griglia);
-    }
+public static void main(String args[]) {
+    //Creare una matrice 3x3 che rappresenti la griglia di gioco del Tris.
+    String[][] griglia = new String[3][3];
+    azzeraGriglia(griglia,3,3);
+    //Mostro la griglia vuota
+    
+    System.out.println("Griglia di gioco:");
+    UtilsMatrice.visualizza(griglia);
+}
 ```
 </details>
 <hr/>
@@ -227,28 +253,28 @@ Mostrare la griglia dopo aver piazzato la pedina del giocatore.
   <summary>Solo dopo aver svolto l'esercizio, apri qui per vedere la soluzione</summary>
 
 ```Java
-  public static void main(String args[]) {
-        
-        ... 
-
-        //variabile per il giocatore corrente
-        String s = "X";
+public static void main(String args[]) {
     
-        //Leggo la mossa del giocatore. Ciclo sulla richiesta finchè non inserisce una mossa valida.
-        boolean mossaCorretta;
-        int mossaI, mossaJ;
-        do {
-            System.out.println("Giocatore "+s+", inserisci la tua mossa (riga e colonna [1-3]):");
-            mossaI = Integer.parseInt(input.nextLine());
-            mossaJ = Integer.parseInt(input.nextLine());
+    ... 
 
-            mossaCorretta = inserisciInGriglia(griglia, mossaI, mossaJ, s);
-        
-        } while( !(mossaCorretta) );
+    //variabile per il giocatore corrente
+    String s = "X";
 
-        //Mostro la griglia corrente
-        System.out.println("Griglia di gioco:");
-        UtilsMatrice.visualizza(griglia);
+    //Leggo la mossa del giocatore. Ciclo sulla richiesta finchè non inserisce una mossa valida.
+    boolean mossaCorretta;
+    int mossaI, mossaJ;
+    do {
+        System.out.println("Giocatore "+s+", inserisci la tua mossa (riga e colonna [1-3]):");
+        mossaI = Integer.parseInt(input.nextLine());
+        mossaJ = Integer.parseInt(input.nextLine());
+
+        mossaCorretta = inserisciInGriglia(griglia, mossaI, mossaJ, s);
+    
+    } while( !(mossaCorretta) );
+
+    //Mostro la griglia corrente
+    System.out.println("Griglia di gioco:");
+    UtilsMatrice.visualizza(griglia);
 }
 ```
 </details>
@@ -299,7 +325,7 @@ public static void main(String args[]) {
       ...
 
       //Cambia giocatore per il turno successivo
-      if ( s == "X") {
+      if ( s.equals("X") ) {
           s = "O";
       } else {
           s = "X";
@@ -360,7 +386,7 @@ public static void main(String args[]) {
       }
 
       //Cambia giocatore per il turno successivo
-      if ( s == "X") {
+      if ( s.equals("X") ) {
           s = "O";
       } else {
           s = "X";
