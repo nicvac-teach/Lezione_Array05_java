@@ -190,6 +190,7 @@ static boolean controllaVincita(String[][] G, String s) {
         (s.equals(G[0][2]) && s.equals(G[1][1]) && s.equals(G[2][0])))    {
         return true;
     }
+    return false;
 }
 ```
 </details>
